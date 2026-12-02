@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEON BREAKER — the arcade brick-breaker</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; background: #05010f; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Courier New', monospace;
+  }
+  #wrap { text-align: center; }
+  canvas {
+    display: block; width: min(1280px, 96vw); height: auto;
+    background: #0d0233; border: 2px solid #2a1a6e; border-radius: 6px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6), 0 0 60px rgba(123, 92, 255, 0.25);
+    touch-action: none;
+  }
+  #hint { color: #8fa8d8; font-size: 13px; margin-top: 10px; }
+  #hint b { color: #eaf6ff; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+  <div id="hint"><b>◀ ▶ / MOUSE</b> move &nbsp;·&nbsp; <b>SPACE / CLICK</b> launch &amp; fire &nbsp;·&nbsp; <b>P</b> pause &nbsp;·&nbsp; <b>M</b> mute &nbsp;·&nbsp; <b>R</b> restart</div>
+</div>
+<script src="src/config.js"></script>
+<script src="src/rng.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/world.js"></script>
+<script src="src/render.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
