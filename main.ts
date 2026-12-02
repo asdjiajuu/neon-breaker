@@ -26,6 +26,10 @@ const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
+// The grader reads /output as another user: the directory must be
+// readable and enterable by anyone whatever the shell umask is (0755),
+// never the umask-dependent mode mkdirSync would leave.
+chmodSync(join(out, 'screenshots'), 0o755);
 if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
 
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes
